@@ -52,7 +52,16 @@
                 "BLA_SIZEOF_INTEGER": "4",
                 "MKL": "OFF"
             }
-        }
+        },
+    {
+      "name": "x86-64-macos-apple-clang-debug",
+      "displayName": "Intel macOS Apple Clang Debug",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "installDir": "${sourceDir}/install/${presetName}",
+      "cacheVariables":{
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    }
     ],
     "buildPresets": [
         {
@@ -70,6 +79,10 @@
         {
             "name": "gnu-lp64",
             "configurePreset": "gnu-lp64"
-        }
+        },
+    {
+      "name": "intel-macos-apple-clang-debug",
+      "configurePreset": "x86-64-macos-apple-clang-debug"
+    }
     ]
 }

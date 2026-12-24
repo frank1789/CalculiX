@@ -17,7 +17,39 @@
 cmake_minimum_required(VERSION 3.28)
 
 project(CalculiX)
-enable_language(C Fortran)
+enable_language(C CXX Fortran)
+
+include(GNUInstallDirs)
+
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/${CMAKE_INSTALL_BINDIR}")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/${CMAKE_INSTALL_LIBDIR}")
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/${CMAKE_INSTALL_LIBDIR}")
+
+
+if(MVSC)
+  set(CMAKE_DEBUG_POSTFIX "d")
+endif()
+
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+set(CMAKE_COLOR_DIAGNOSTICS ON)
+
+set(CMAKE_C_STANDARD 23)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(UNIX AND APPLE)
+  set(THREADS_PREFER_PTHREAD_FLAGS ON)
+endif()
+
+if(APPLE)
+  find_library(ACCELERATE_LIBRARIES Accelerate)
+endif()
+
+
 
 # options
 option(CALCULIX_INT64 "build CalculiX with 64-bit integers (ILP64)" OFF)
@@ -31,6 +63,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 include(FLAGS)
+
 
 # glob sources
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
@@ -100,8 +133,8 @@ else()
 endif()
 
 # OpenMP
-find_package(OpenMP REQUIRED)
-target_link_libraries(ccx PUBLIC OpenMP::OpenMP_C OpenMP::OpenMP_Fortran)
+#find_package(OpenMP REQUIRED)
+#target_link_libraries(ccx PUBLIC OpenMP::OpenMP_C OpenMP::OpenMP_Fortran)
 
 # BLAS/LAPACK
 if(MKL)
