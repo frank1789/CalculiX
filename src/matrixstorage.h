@@ -14,6 +14,8 @@
 /*     along with this program; if not, write to the Free Software       */
 /*     Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.         */
 
+#ifndef CALCULIX_MATRIX_STORAGE_H_
+#define CALCULIX_MATRIX_STORAGE_H_
    
 void matrixstorage(double *ad,double **aup,double *adb,double *aub,
                    double *sigma,ITG *icol,ITG **irowp,ITG *neq,ITG *nzs,
@@ -21,3 +23,5 @@ void matrixstorage(double *ad,double **aup,double *adb,double *aub,
                    ITG *nactdof,char *jobnamec,ITG *mi,ITG *ipkon,
                    char *lakon,ITG *kon,ITG *ne,ITG *mei,ITG *nboun,
                    ITG *nmpc,double *cs,ITG *mcs,ITG *ithermal,ITG *nmethod);
+
+#endif //CALCULIX_MATRIX_STORAGE_H_

@@ -14,6 +14,9 @@
 /*     along with this program; if not, write to the Free Software       */
 /*     Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.         */
 
+#ifndef CALCULIX_TAU_H_
+#define CALCULIX_TAU_H_
+
 void tau(double *ad, double **aup, double *adb, double *aubp, double *sigma,
          double *b, ITG *icol, ITG **irowp, 
          ITG *neq, ITG *nzs);
@@ -26,5 +29,4 @@ void tau_solve(double *b,ITG *neq);
 
 void tau_cleanup();
 
-
-
+#endif // CALCULIX_TAU_H_

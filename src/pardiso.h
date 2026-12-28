@@ -14,6 +14,9 @@
 /*     along with this program; if not, write to the Free Software       */
 /*     Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.         */
 
+#ifndef CALCULIX_PARDISO_H_
+#define CALCULIX_PARDISO_H_
+
 void pardiso_main(double *ad,double *au,double *adb,double *aub,
          double *sigma,double *b,ITG *icol,ITG *irow,
 	 ITG *neq,ITG *nzs,ITG *symmetryflag,ITG *inputformat,ITG *jq,
@@ -50,3 +53,4 @@ void FORTRAN(pardiso,(long long *pt,ITG *maxfct,ITG *mnum,ITG *mtype,ITG *phase,
                    double *x,ITG *error));
 
 //char envMKL[32];
+#endif // CALCULIX_PARDISO_H_
