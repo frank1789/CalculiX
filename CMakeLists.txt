@@ -25,7 +25,6 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/${CMAKE_INSTALL_BINDIR}"
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/${CMAKE_INSTALL_LIBDIR}")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/${CMAKE_INSTALL_LIBDIR}")
 
-
 if(MVSC)
   set(CMAKE_DEBUG_POSTFIX "d")
 endif()
@@ -46,6 +45,8 @@ if(UNIX AND APPLE)
 endif()
 
 if(APPLE)
+  # Force both AppleClang and gfortran to target the host architecture
+  set(CMAKE_OSX_ARCHITECTURES "${CMAKE_HOST_SYSTEM_PROCESSOR}" CACHE STRING "" FORCE)
   find_library(ACCELERATE_LIBRARIES Accelerate)
 endif()
 
@@ -53,7 +54,7 @@ endif()
 
 # options
 option(CALCULIX_INT64 "build CalculiX with 64-bit integers (ILP64)" OFF)
-option(SPOOLES "enable SPOOLES solver" ON)
+option(SPOOLES "enable SPOOLES solver" OFF)
 option(PARDISO "enable Pardiso solver" OFF)
 option(PASTIX "enable PaStiX solver" OFF)
 option(PASTIX4CALCULIX "enable forked PaStiX4CalculiX solver" OFF)
@@ -108,7 +109,13 @@ target_compile_definitions(ccx PUBLIC
   ARCH=${CMAKE_SYSTEM_NAME}
   MATRIXSTORAGE
 )
-target_link_libraries(ccx PUBLIC flags)
+target_link_libraries(ccx
+    PRIVATE
+        ${CMAKE_Fortran_IMPLICIT_LINK_LIBRARIES}
+    PUBLIC
+        flags
+        $<$<PLATFORM_ID:Darwin>:${ACCELERATE_FRAMEWORK}>)
+target_link_directories(ccx PRIVATE ${CMAKE_Fortran_IMPLICIT_LINK_DIRECTORIES})
 
 add_executable(CalculiX src/CalculiX.c)
 target_link_libraries(CalculiX PRIVATE ccx ${CCX_EXTRA_LIBS} ccx)  # ccx twice on link line so CCX_EXTRA_LIB can use any symbol from ccx
@@ -133,8 +140,20 @@ else()
 endif()
 
 # OpenMP
-#find_package(OpenMP REQUIRED)
-#target_link_libraries(ccx PUBLIC OpenMP::OpenMP_C OpenMP::OpenMP_Fortran)
+if(APPLE AND CMAKE_C_COMPILER_ID MATCHES "AppleClang")
+  execute_process(
+    COMMAND brew --prefix libomp
+    OUTPUT_VARIABLE LIBOMP_PREFIX
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+  )
+  set(OpenMP_C_FLAGS "-Xpreprocessor -fopenmp -I${LIBOMP_PREFIX}/include" CACHE STRING "" FORCE)
+  set(OpenMP_C_LIB_NAMES "omp" CACHE STRING "" FORCE)
+  set(OpenMP_CXX_FLAGS "-Xpreprocessor -fopenmp -I${LIBOMP_PREFIX}/include" CACHE STRING "" FORCE)
+  set(OpenMP_CXX_LIB_NAMES "omp" CACHE STRING "" FORCE)
+  set(OpenMP_omp_LIBRARY "${LIBOMP_PREFIX}/lib/libomp.dylib" CACHE FILEPATH "" FORCE)
+endif()
+find_package(OpenMP REQUIRED)
+target_link_libraries(ccx PUBLIC OpenMP::OpenMP_C OpenMP::OpenMP_Fortran)
 
 # BLAS/LAPACK
 if(MKL)
@@ -162,16 +181,16 @@ else()
   )
 endif()
 
-# ARPACK
-find_package(arpackng CONFIG)
-if(NOT arpackng_FOUND)
-  find_package(ARPACK CONFIG)
-  if(NOT ARPACK_FOUND)
-    find_package(ARPACK MODULE REQUIRED)
-  endif()
-endif()
-target_link_libraries(ccx PUBLIC ARPACK::ARPACK)
-target_compile_definitions(ccx PUBLIC ARPACK)
+#
+#find_package(arpackng CONFIG)
+#if(NOT arpackng_FOUND)
+#  find_package(ARPACK CONFIG)
+#  if(NOT ARPACK_FOUND)
+#    find_package(ARPACK MODULE REQUIRED)
+#  endif()
+#endif()
+#target_link_libraries(ccx PUBLIC ARPACK::ARPACK)
+#target_compile_definitions(ccx PUBLIC ARPACK)
 
 # SPOOLES
 if(SPOOLES)

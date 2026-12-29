@@ -1,88 +1,109 @@
 {
-    "version": 3,
-    "configurePresets": [
-        {
-            "name": "intel-llvm-ilp64",
-            "displayName": "Intel LLVM (integer size: 64-bit)",
-            "binaryDir": "${sourceDir}/build/intel-llvm-ilp64",
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release",
-                "CMAKE_C_COMPILER": "icx",
-                "CMAKE_Fortran_COMPILER": "ifx",
-                "CALCULIX_INT64": "ON",
-                "BLA_SIZEOF_INTEGER": "8",
-                "MKL": "ON"
-            }
-        },
-        {
-            "name": "intel-llvm-lp64",
-            "displayName": "Intel LLVM (integer size: 32-bit)",
-            "binaryDir": "${sourceDir}/build/intel-llvm-lp64",
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release",
-                "CMAKE_C_COMPILER": "icx",
-                "CMAKE_Fortran_COMPILER": "ifx",
-                "CALCULIX_INT64": "OFF",
-                "BLA_SIZEOF_INTEGER": "4",
-                "MKL": "ON"
-            }
-        },
-        {
-            "name": "gnu-ilp64",
-            "displayName": "GCC (integer size: 64-bit)",
-            "binaryDir": "${sourceDir}/build/gnu-ilp64",
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release",
-                "CMAKE_C_COMPILER": "gcc",
-                "CMAKE_Fortran_COMPILER": "gfortran",
-                "CALCULIX_INT64": "ON",
-                "BLA_SIZEOF_INTEGER": "8",
-                "MKL": "OFF"
-            }
-        },
-        {
-            "name": "gnu-lp64",
-            "displayName": "GCC (integer size: 32-bit)",
-            "binaryDir": "${sourceDir}/build/gnu-lp64",
-            "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release",
-                "CMAKE_C_COMPILER": "gcc",
-                "CMAKE_Fortran_COMPILER": "gfortran",
-                "CALCULIX_INT64": "OFF",
-                "BLA_SIZEOF_INTEGER": "4",
-                "MKL": "OFF"
-            }
-        },
+  "version": 3,
+  "configurePresets": [
     {
-      "name": "x86-64-macos-apple-clang-debug",
+      "name": "linux-default",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    },
+    {
+      "name": "macos-default",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      }
+    },
+    {
+      "name": "intel-llvm-ilp64",
+      "inherits": "linux-default",
+      "displayName": "Intel LLVM (integer size: 64-bit)",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "icx",
+        "CMAKE_Fortran_COMPILER": "ifx",
+        "CALCULIX_INT64": "ON",
+        "BLA_SIZEOF_INTEGER": "8",
+        "MKL": "ON"
+      }
+    },
+    {
+      "name": "intel-llvm-lp64",
+      "inherits": "linux-default",
+      "displayName": "Intel LLVM (integer size: 32-bit)",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "icx",
+        "CMAKE_Fortran_COMPILER": "ifx",
+        "CALCULIX_INT64": "OFF",
+        "BLA_SIZEOF_INTEGER": "4",
+        "MKL": "ON"
+      }
+    },
+    {
+      "name": "gnu-ilp64",
+      "displayName": "GCC (integer size: 64-bit)",
+      "inherits": "linux-default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_Fortran_COMPILER": "gfortran",
+        "CALCULIX_INT64": "ON",
+        "BLA_SIZEOF_INTEGER": "8",
+        "MKL": "OFF"
+      }
+    },
+    {
+      "name": "gnu-lp64",
+      "displayName": "GCC (integer size: 32-bit)",
+      "inherits": "linux-default",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_COMPILER": "gcc",
+        "CMAKE_Fortran_COMPILER": "gfortran",
+        "CALCULIX_INT64": "OFF",
+        "BLA_SIZEOF_INTEGER": "4",
+        "MKL": "OFF"
+      }
+    },
+    {
+      "name": "intel-macos-apple-clang-debug",
+      "inherits": "macos-default",
       "displayName": "Intel macOS Apple Clang Debug",
       "binaryDir": "${sourceDir}/build/${presetName}",
-      "installDir": "${sourceDir}/install/${presetName}",
-      "cacheVariables":{
+      "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
       }
     }
-    ],
-    "buildPresets": [
-        {
-            "name": "intel-llvm-ilp64",
-            "configurePreset": "intel-llvm-ilp64"
-        },
-        {
-            "name": "intel-llvm-lp64",
-            "configurePreset": "intel-llvm-lp64"
-        },
-        {
-            "name": "gnu-ilp64",
-            "configurePreset": "gnu-ilp64"
-        },
-        {
-            "name": "gnu-lp64",
-            "configurePreset": "gnu-lp64"
-        },
+  ],
+  "buildPresets": [
+    {
+      "name": "intel-llvm-ilp64",
+      "configurePreset": "intel-llvm-ilp64"
+    },
+    {
+      "name": "intel-llvm-lp64",
+      "configurePreset": "intel-llvm-lp64"
+    },
+    {
+      "name": "gnu-ilp64",
+      "configurePreset": "gnu-ilp64"
+    },
+    {
+      "name": "gnu-lp64",
+      "configurePreset": "gnu-lp64"
+    },
     {
       "name": "intel-macos-apple-clang-debug",
-      "configurePreset": "x86-64-macos-apple-clang-debug"
+      "configurePreset": "intel-macos-apple-clang-debug"
     }
-    ]
+  ]
 }
