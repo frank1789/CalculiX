@@ -7,7 +7,7 @@
 /*     the License,or (at your option) any later version.               */
 
 /*     This program is distributed in the hope that it will be useful,  */
-/*     but WITHOUT ANY WARRANTY; without even the implied warranty of    */ 
+/*     but WITHOUT ANY WARRANTY; without even the implied warranty of    */
 /*     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the      */
 /*     GNU General Public License for more details.                      */
 
@@ -21,7 +21,7 @@
 void add_rect(double *au_1,ITG * irow_1,ITG * jq_1,ITG n_1,ITG m_1,
 	      double *au_2,ITG * irow_2,ITG * jq_2,ITG n_2,ITG m_2,
 	      double **au_rp,ITG **irow_rp,ITG * jq_r,ITG *nzs);
-       
+
 void bdfill(ITG **irowbdp,ITG *jqbd,double **aubdp,ITG *nzsbd,
 	    ITG **irowbdtilp,ITG *jqbdtil,double **aubdtilp,ITG *nzsbdtil,
 	    ITG **irowbdtil2p,ITG *jqbdtil2,double **aubdtil2p,ITG *nzsbdtil2,
@@ -48,20 +48,20 @@ void bdfill(ITG **irowbdp,ITG *jqbd,double **aubdp,ITG *nzsbd,
 	    double **Ddp,ITG **irowdp,ITG *jqd,
 	    double **Ddtilp,ITG **irowdtilp,ITG *jqdtil,
 	    double **Bdtilp,ITG **irowbtilp,ITG *jqbtil,
-	    ITG *ithermal);  
-    
+	    ITG *ithermal);
+
 void buildtquad(ITG *ntie,ITG *ipkon,ITG *kon,ITG *nk,
 		char *lakon,ITG *nslavnode,
 		ITG *itiefac,char *tieset,
 		ITG *islavnode,ITG *islavsurf,
 		ITG **irowtp,ITG *jqt,double **autp,
 		ITG **irowtinvp,ITG *jqtinv,double **autinvp);
-    
+
 void FORTRAN(remlagrangemult,(ITG *ntie,char *tieset,ITG *islavnode,
 			      ITG *imastnode,ITG *nslavnode,ITG *nmastnode,
 			      ITG *islavact,ITG *nodempc,ITG *nmpc,
 			      ITG *ipompc));
-    
+
 void contactmortar(ITG *ncont,ITG *ntie,char *tieset,ITG *nset,char *set,
 		   ITG *istartset,ITG *iendset,ITG *ialset,ITG *itietri,
 		   char *lakon,ITG *ipkon,ITG *kon,ITG *koncont,ITG *ne,
@@ -86,8 +86,8 @@ void contactmortar(ITG *ncont,ITG *ntie,char *tieset,ITG *nset,char *set,
 		   ITG **irowddtilp,ITG *jqddtil,double **auddtilp,
 		   ITG **irowddtil2p,ITG *jqddtil2,double **auddtil2p,
 		   ITG **irowddinvp,ITG *jqddinv,double **auddinvp,
-		   ITG *irowt,ITG *jqt,double *aut,  
-		   ITG *irowtinv,ITG *jqtinv,double *autinv,   
+		   ITG *irowt,ITG *jqt,double *aut,
+		   ITG *irowtinv,ITG *jqtinv,double *autinv,
 		   ITG *mi,ITG *ipe,ITG *ime,double *tietol,
 		   double *cstress,
 		   double *cstressini,double *bp_old,ITG *nk,
@@ -112,7 +112,7 @@ void contactmortar(ITG *ncont,ITG *ntie,char *tieset,ITG *nset,char *set,
 void stressmortar(double *bhat,double *adc,double *auc,ITG *jqc,
 		  ITG *irowc,ITG *neq,double *gap,double *b,ITG *islavact,
 		  ITG *irowddinv,ITG *jqddinv,double *auddinv,
-		  ITG *irowt,ITG *jqt,double *aut, 
+		  ITG *irowt,ITG *jqt,double *aut,
 		  ITG *irowtinv,ITG *jqtinv,double *autinv,
 		  ITG *ntie,ITG *nslavnode,
 		  ITG *islavnode,ITG *nmastnode,ITG *imastnode,double *slavnor,
@@ -141,7 +141,7 @@ void stressmortar(double *bhat,double *adc,double *auc,ITG *jqc,
 		  char *filab,double *f,double *fn,
 		  double *qa,ITG *nprint,char *prlab,double *xforc,
 		  ITG *nforc,ITG *iponoel);
-    
+
 void FORTRAN(spcmpcmortar,(ITG *ntie,ITG *islavnode,ITG *imastnode,
 			   ITG *nslavnode,ITG *nmastnode,ITG *nboun,
 			   ITG *nmpc,ITG *ipompc,
@@ -167,7 +167,7 @@ void FORTRAN(create_tinv,(ITG *ipkon,ITG *kon,char *lakon,ITG *islavsurf,
 void FORTRAN(create_tinv_lin,(ITG *ipkon,ITG *kon,char *lakon,ITG *islavsurf,
 				double *dcontr,ITG *idcontr1,ITG *idcontr2,
 				ITG *icounter,ITG *l));
-       
+
 void FORTRAN(createbd,(ITG *ict,ITG *l,ITG *ipkon,ITG *kon,char *lakon,
 		       double *co,double *vold,double* gapmints,ITG *islavsurf,
 		       ITG *imastsurf,double *pmastsurf,double *contr,
@@ -206,7 +206,7 @@ void FORTRAN(genislavactdof,(ITG *ntie,char *tieset,ITG *nactdof,
 			     ITG *nslavnode,ITG *nmastnode,ITG *imastnode,
 			     ITG *islavactdof,ITG *islavnode,ITG *mi,
 			     ITG *ithermal));
-     
+
 void FORTRAN(genislavquadel,(ITG *islavquadel,ITG *jqt,char *lakon,
 			     ITG *ipkon,ITG *kon,ITG *ne,ITG *nasym,
 			     ITG *nslavquadel));
@@ -216,11 +216,11 @@ void FORTRAN(getcontactparams,(double *mu,ITG *regmode,
 			       double *p0,double *beta,double *tietol,
 			       double *elcon,ITG *itie,
 			       ITG *ncmat_,ITG *ntmat_));
-     
+
 ITG FORTRAN(getlocno,(ITG *m,ITG *jfaces,ITG *nope));
 
 void FORTRAN(getnumberofnodes,(ITG *nelems,ITG *jfaces,char *lakon,ITG *nope,
-			       ITG *nopes,ITG *idummy)); 
+			       ITG *nopes,ITG *idummy));
 
 void inimortar(double **enerp,ITG *mi,ITG *ne ,ITG *nslavs,ITG *nk,ITG *nener,
 	       ITG **ipkonp,char **lakonp,ITG **konp,ITG *nkon,
@@ -255,14 +255,14 @@ void insertas_ws(ITG **irowp, ITG *i1,ITG *i2, ITG *ifree, ITG *nzs_,
 
 void matrixsort(double *au,ITG *mast1,ITG *irow,ITG *jq,
 		ITG *nzs,ITG *dim);
-      
+
 void mortar_prefrd(ITG *ne,ITG *nslavs,ITG *mi,ITG *nk,ITG *nkon,
 		   double **stxp,double *cdisp,
 		   double *fn,double *cfs,double *cfm);
-   
+
 void mortar_postfrd(ITG *ne,ITG *nslavs,ITG *mi,ITG *nk,ITG *nkon,
 		    double *fn,double *cfs,double *cfm);
-       
+
 void multimortar(double **aup,double *ad,ITG **irowp,ITG *jq,ITG *nzs,
 		 double **aucp,double *adc,ITG **irowcp,ITG *jqc,ITG *nzsc,
 		 double *aubd,ITG *irowbd,ITG *jqbd,
@@ -306,7 +306,7 @@ void multi_rectv(double *au_1,ITG * irow_1,ITG * jq_1,ITG n_1,ITG m_1,
 void multi_scal(double *au_1,ITG * irow_1,ITG * jq_1,
 		double *au_2,ITG * irow_2,ITG * jq_2,
 		ITG m,ITG n,double*value,ITG *flag);
-       
+
 void FORTRAN(opnonsym,(ITG *neq,double *aux,double *b,double *bhat,
 		       double *bdd,double*bdu,ITG *jqbd,ITG *irowbd));
 
@@ -389,17 +389,17 @@ void premortar(ITG *nzs,ITG *nzsc2,
 	       char *typeboun,ITG *num_cpus,double *t0g,double *t1g,
 	       double *smscale,ITG *mscalmethod,ITG *nslavquadel,
 	       ITG *iponoel,ITG *imastload,double *pmastload);
-       
+
 void FORTRAN(regularization_gn_c,(double *lambdap,ITG *divmode,ITG *regmode,
 				  double *gnc,double *aninvloc,double *p0,
 				  double *beta,double *elcon,ITG *nelcon,
 				  ITG *itie,ITG *ntmat_,double *plicon,
 				  ITG *nplicon,ITG *npmat_,ITG *ncmat_,
 				  double *tietol,double *scal));
-     
+
 void FORTRAN(regularization_gt_c,(double *lambdatt,ITG *divmode,
 				  double *gtc,double *atauinvloc));
- 
+
 void FORTRAN(regularization_slip_lin,(double *utilt,double *bp,double *atauinv,
 				      double *resreg,ITG *divmode,
 				      ITG *islavact,double *lambdat,
@@ -408,14 +408,14 @@ void FORTRAN(regularization_slip_lin,(double *utilt,double *bp,double *atauinv,
 				      double *t,double *that,double *mu,
 				      double *rslip,double *ltslip,
 				      double *ltu));
-     
+
 void FORTRAN(resultsini_mortar,(ITG *nk,double *v,ITG *ithermal,ITG *iperturb,
 				ITG *nactdof,ITG *iout,double *vold,double *b,
 				ITG *nodeboun,ITG *ndirboun,double *xboun,
 				ITG *nboun,ITG *ipompc,ITG *nodempc,
 				double *coefmpc,char *labmpc,ITG *nmpc,
 				ITG *nmethod,double *cam,double *bet,
-				double *gam,double *dtime,ITG *mi));     
+				double *gam,double *dtime,ITG *mi));
 
 void FORTRAN(slavintmortar,(ITG *ntie,ITG *itietri,ITG *ipkon,ITG *kon,
 			    char *lakon,double *straight,ITG *nintpoint,
@@ -428,7 +428,7 @@ void FORTRAN(slavintmortar,(ITG *ntie,ITG *itietri,ITG *ipkon,ITG *kon,
 			    ITG *ipe,ITG *ime,double *pslavsurf,ITG *i,ITG *l,
 			    ITG *ntri,double *tietol,double *reltime,
 			    ITG *nmethod));
-    
+
 void transpose(double *au,ITG *jq,ITG *irow,ITG *dim,
 	       double *au_t,ITG *jq_t,ITG *irow_t);
 
@@ -471,7 +471,7 @@ void trafontmortar2(ITG *neq,ITG *nzs,ITG *islavactdof,ITG *islavact,
 		    ITG *islavnodeinv,
 		    ITG *iit,double *beta,ITG *ithermal,
 		    double *plkcon,ITG *nplkcon);
-    
+
 void trafontspcmpc( double *n,double *t,double *n2,double *that,
 		    ITG *islavnodeentry,
 		    ITG *nboun,ITG *ndirboun,ITG *nodeboun,double *xboun,
@@ -482,10 +482,10 @@ void trafontspcmpc( double *n,double *t,double *n2,double *that,
 
 void FORTRAN(updatecont,(ITG *koncont,ITG *ncont,double *co,double *vold,
 			 double *cg,double *straight,ITG *mi));
- 
+
 void FORTRAN(writematrix,(double *au,double *ad,ITG *irow,ITG *jq,ITG *neq,
 			  ITG *number));
- 
+
 void FORTRAN(writematrix2,(double *au,double *ad,ITG *irow,ITG *jq,ITG *neq,
 			   ITG *number));
 

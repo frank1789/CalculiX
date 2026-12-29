@@ -6,7 +6,7 @@
 /*     the License, or (at your option) any later version.               */
 
 /*     This program is distributed in the hope that it will be useful,   */
-/*     but WITHOUT ANY WARRANTY; without even the implied warranty of    */ 
+/*     but WITHOUT ANY WARRANTY; without even the implied warranty of    */
 /*     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the      */
 /*     GNU General Public License for more details.                      */
 
@@ -18,11 +18,11 @@
 #define CALCULIX_TAU_H_
 
 void tau(double *ad, double **aup, double *adb, double *aubp, double *sigma,
-         double *b, ITG *icol, ITG **irowp, 
+         double *b, ITG *icol, ITG **irowp,
          ITG *neq, ITG *nzs);
 
-void tau_factor(double *ad, double **aup, double *adb, double *aub, 
-                double *sigma,ITG *icol, ITG **irowp, 
+void tau_factor(double *ad, double **aup, double *adb, double *aub,
+                double *sigma,ITG *icol, ITG **irowp,
                 ITG *neq, ITG *nzs);
 
 void tau_solve(double *b,ITG *neq);
